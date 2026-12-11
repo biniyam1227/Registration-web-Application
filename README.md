@@ -77,7 +77,7 @@ student-crud/
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/student-crud.git
+git clone https://github.com/biniyam1227/Registration-web-Application.git
 ```
 
 Navigate to the project:
@@ -145,10 +145,6 @@ db.connect((err) => {
         console.log("Database connected successfully");
     }
 });
-
-module.exports = db;
-```
-
 Update the database credentials according to your MySQL configuration.
 
 ### Step 6: Start the Server
@@ -160,8 +156,9 @@ node server.js
 Expected terminal output:
 
 ```text
-Database connected successfully
 Server is running on port 4000
+Database connected successfully
+
 ```
 
 ### Step 7: Open the Application
