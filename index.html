@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduManage | Student Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">E</div>
+                <div>
+                    <h2>EduManage</h2>
+                    <span>Management System</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="navigation">
+
+                <a href="#" class="nav-link active">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#studentForm" class="nav-link">
+                    <span class="nav-icon">＋</span>
+                    Add Student
+                </a>
+
+                <a href="#student-list" class="nav-link">
+                    <span class="nav-icon">☷</span>
+                    Students
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <h4>Administrator</h4>
+                        <span>System Manager</span>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <div class="topbar">
+
+                <div>
+                    <span class="breadcrumb">Pages / Dashboard</span>
+                    <h1>Student Dashboard</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="status">
+                        <span class="status-dot"></span>
+                        System Online
+                    </div>
+
+                    <div class="top-avatar">AD</div>
+                </div>
+
+            </div>
+
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div>
+                    <span class="welcome-tag">ADMINISTRATION PANEL</span>
+                    <h2>Welcome to EduManage</h2>
+                    <p>Manage student information and academic records in one place.</p>
+                </div>
+
+                <div class="welcome-decoration">✦</div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Students</span>
+                        <div class="stat-icon blue">♟</div>
+                    </div>
+
+                    <h2 id="totalStudents">0</h2>
+                    <p>Registered students</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Available Courses</span>
+                        <div class="stat-icon purple">▤</div>
+                    </div>
+
+                    <h2 id="totalCourses">0</h2>
+                    <p>Unique courses</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>System Status</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+
+                    <h2 class="online-text">Active</h2>
+                    <p>Database management</p>
+                </div>
+
+            </section>
+
+
+            <!-- REGISTRATION FORM -->
+            <section class="content-card">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">STUDENT MANAGEMENT</span>
+                        <h2 id="formTitle">Register New Student</h2>
+                        <p>Enter student information below.</p>
+                    </div>
+
+                    <div class="heading-icon">＋</div>
+
+                </div>
+
+
+                <form id="studentForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+
+                            <input
+                                type="text"
+                                id="fullname"
+                                placeholder="e.g. Abebe Kebede"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="student@example.com"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group full-width">
+                            <label for="course">Course / Department</label>
+
+                            <input
+                                type="text"
+                                id="course"
+                                placeholder="e.g. Computer Science"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button type="submit" id="submitBtn" class="primary-btn">
+                            <span>＋</span> Add Student
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelBtn"
+                            class="secondary-btn"
+                            hidden
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <p id="message" aria-live="polite"></p>
+
+            </section>
+
+
+            <!-- STUDENT TABLE -->
+            <section class="content-card" id="student-list">
+
+                <div class="section-heading table-heading">
+
+                    <div>
+                        <span class="section-label">DATABASE RECORDS</span>
+                        <h2>Registered Students</h2>
+                        <p>View, edit and manage student information.</p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="loadStudents()"
+                        class="refresh-btn"
+                    >
+                        ↻ Refresh
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>STUDENT NAME</th>
+                                <th>EMAIL ADDRESS</th>
+                                <th>COURSE</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="studentTable">
+
+                            <tr>
+                                <td colspan="5">Loading students...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span>Student database management</span>
+                    <span>EduManage © 2026</span>
+                </div>
+
+            </section>
+
+
+            <footer>
+                © 2026 EduManage. All rights reserved.
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
